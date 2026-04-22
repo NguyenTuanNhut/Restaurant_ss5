@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.w3.org/1999/xhtml" layout:decorate="~{layout}">
+<head>
+    <title>Danh sách món ăn</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+<h2>Danh sách thực đơn</h2>
+
+<div th:if="${error}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+
+<div th:if="${message}" style="color: green;">
+    <p th:text="${message}"></p>
+</div>
+
+<div th:if="${dishes == null or #lists.isEmpty(dishes)}">
+    <p>Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau</p>
+</div>
+
+<table border="1" th:unless="${dishes == null or #lists.isEmpty(dishes)}">
+    <tr>
+        <th>ID</th>
+        <th>Tên món</th>
+        <th>Giá</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.id}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${dish.price}"></td>
+
+
+        <td th:style="${!dish.available} ? 'color:red' : 'color:green'">
+            <span th:text="${dish.available} ? 'Còn hàng' : 'Hết hàng'"></span>
+        </td>
+        <td>
+            <a th:href="@{|/bai3/edit/${dish.id}|}">Chỉnh sửa</a>
+        </td>
+    </tr>
+</table>
+
+</div>
+</body>
+</html>

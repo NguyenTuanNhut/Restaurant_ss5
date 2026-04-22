@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>Nhà Hàng ABC</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <header>
+        <h1>Logo Nhà Hàng ABC</h1>
+        <nav>
+            <a href="/">Trang Chủ</a> |
+            <a th:href="@{/bai2/dishes}">Danh Sách Món Ăn</a>
+        </nav>
+    </header>
+
+    <main layout:fragment="content">
+
+    </main>
+
+    <footer>
+        <p>Thông tin liên hệ: Email: info@nhahangabc.com | Điện thoại: 0123-456-789</p>
+        <p>&copy; 2023 Nhà Hàng ABC. Tất cả quyền được bảo lưu.</p>
+    </footer>
+</body>
+</html>
